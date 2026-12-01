@@ -3,12 +3,12 @@ test('fechamentos e crescimento',()=>{const d=fixtures();assert.equal(total(d.mo
 test('ausências e períodos incomparáveis',()=>{const d=fixtures();assert.equal(percent(10,0),null);assert.equal(growth(d.months[2],d.months[0]),null);d.months[2].complete=false;assert.equal(growth(d.months[2],d.months[1]),null);d.months[2].competitors[0].followers.Facebook=null;assert.equal(comparable(d.months[2]).length,1)});
 test('somente administrador edita',()=>{assert.equal(canEdit('viewer'),false);assert.equal(canEdit(null),false);assert.equal(canEdit('admin'),true)});
 test('validação rejeita negativos',()=>{const d=fixtures();d.months[0].metrics.Facebook.followers=-1;assert.throws(()=>validate(d))});
-import {importedData,refreshNovemberUpdate} from '../lib/imported';
+import {importedData,refreshImportedData,refreshNovemberUpdate} from '../lib/imported';
 import observations from '../lib/observations.json';
-test('planilha real preserva períodos, totais e concorrentes',()=>{const d=importedData();validate(d);const november=d.months.find(m=>m.month==='2026-11')!;assert.equal(d.months.length,4);assert.equal(total(november),16249);assert.equal(november.metrics.Instagram.followers,1497);assert.equal(november.complete,false);assert.equal(november.highlight.views,394783);assert.equal(observations.length,169);const latest=observations.find(row=>row.date==='2026-11-16')!;assert.equal(latest.values['TikTok · Views'],91300);assert.equal(latest.values['Instagram · Views'],243800);assert.equal(november.metrics.Facebook.interactions,37655);assert.equal(november.metrics.Instagram.reach,37100);assert.equal(november.posts.reduce((sum,p)=>sum+(p.totalLikes??0),0),3868);assert.equal(november.posts.reduce((sum,p)=>sum+(p.totalComments??0),0),771);assert.equal(november.competitors.length,15);const uppertech=november.competitors.find(c=>c.name==='Uppertech')!;assert.deepEqual([uppertech.followers.Instagram,uppertech.followers.Facebook,uppertech.followers.TikTok,uppertech.followers.YouTube,uppertech.total],[65000,0,619,57,65676]);const asx=november.competitors.find(c=>c.name==='ASX')!;assert.deepEqual([asx.followers.Instagram,asx.followers.Facebook,asx.followers.TikTok,asx.followers.YouTube,asx.total,asx.color],[68000,0,0,0,68000,'#F5F5F5']);const code=november.competitors.find(c=>c.name==='Code Automotive')!;assert.deepEqual([code.followers.Instagram,code.followers.Facebook,code.followers.TikTok,code.followers.YouTube,code.total],[7629,679,2260,811,11379])});
+test('planilha real preserva períodos, totais e concorrentes',()=>{const d=importedData();validate(d);const november=d.months.find(m=>m.month==='2026-11')!;assert.equal(d.months.length,5);assert.equal(total(november),16249);assert.equal(november.metrics.Instagram.followers,1497);assert.equal(november.complete,false);assert.equal(november.highlight.views,394783);assert.equal(observations.length,170);const latest=observations.find(row=>row.date==='2026-11-16')!;assert.equal(latest.values['TikTok · Views'],91300);assert.equal(latest.values['Instagram · Views'],243800);assert.equal(november.metrics.Facebook.interactions,37655);assert.equal(november.metrics.Instagram.reach,37100);assert.equal(november.posts.reduce((sum,p)=>sum+(p.totalLikes??0),0),3978);assert.equal(november.posts.reduce((sum,p)=>sum+(p.totalComments??0),0),778);assert.equal(november.competitors.length,15);const uppertech=november.competitors.find(c=>c.name==='Uppertech')!;assert.deepEqual([uppertech.followers.Instagram,uppertech.followers.Facebook,uppertech.followers.TikTok,uppertech.followers.YouTube,uppertech.total],[65000,0,619,57,65676]);const asx=november.competitors.find(c=>c.name==='ASX')!;assert.deepEqual([asx.followers.Instagram,asx.followers.Facebook,asx.followers.TikTok,asx.followers.YouTube,asx.total,asx.color],[68000,0,0,0,68000,'#F5F5F5']);const code=november.competitors.find(c=>c.name==='Code Automotive')!;assert.deepEqual([code.followers.Instagram,code.followers.Facebook,code.followers.TikTok,code.followers.YouTube,code.total],[7629,679,2260,811,11379])});
 test('destaque preserva todas as reações informadas',()=>{const november=importedData().months.find(m=>m.month==='2026-11')!;assert.deepEqual([november.highlight.views,november.highlight.likes,november.highlight.comments,november.highlight.shares],[394783,3485,711,98])});
-test('reações históricas incluem todos os posts desde julho',()=>{const data=importedData();assert.deepEqual([data.allTimePostLikes,data.allTimePostComments],[15092,3034])});
-test('visualizações históricas somam todos os posts e todas as redes',()=>{const data=importedData();assert.equal(data.allTimePostViews,2087693)});
+test('reações históricas incluem todos os posts desde julho',()=>{const data=importedData();assert.deepEqual([data.allTimePostLikes,data.allTimePostComments],[15202,3041])});
+test('visualizações históricas somam todos os posts e todas as redes',()=>{const data=importedData();assert.equal(data.allTimePostViews,2093143)});
 test('conteúdos em destaque usam somas das quatro redes, sem médias',()=>{assert.deepEqual(featuredContents.map(post=>[post.views,post.likes,post.comments]),[[235714,34,12],[833314,9001,7552],[43284,510,63]])});
 import update from '../lib/update-2026-11-16.json';
 import update18 from '../lib/update-2026-11-18.json';
@@ -20,7 +20,7 @@ import baseline25 from '../lib/baseline-before-2026-11-25.json';
 import {Data} from '../lib/data';
 import posts17 from '../lib/update-posts-2026-11-17.json';
 test('zeros preservam a última contagem positiva sem impedir quedas reais',()=>{
- const month=importedData().months.at(-1)!;
+ const month=importedData().months.find(m=>m.month==='2026-11')!;
  const fp=month.competitors.find(c=>c.name==='FP Import')!;
  assert.equal(fp.followers.TikTok,3844);
  assert.equal(fp.followerDates?.TikTok,'2026-11-13');
@@ -55,28 +55,28 @@ test('atualização de 27/11 aplica as medições e preserva o destaque',()=>{
  assert.equal(observations.find(row=>row.date==='2026-11-24')!.values['Facebook · Seguidores'],12896);
  assert.equal(observations.find(row=>row.date==='2026-11-25')!.values['Facebook · Seguidores'],12649);
  for(const metric of ['views','likes','comments'] as const) assert.equal(month.highlight[metric],Object.values(update.highlightNetworks).reduce((sum,n)=>sum+n[metric],0));
- assert.equal(data.allTimePostViews,1673328+month.highlight.views!+2158+2935+8111+2597+1047+1434+1300);
- assert.equal(data.allTimePostLikes,11344+month.highlight.likes!+19+41+116+24+21+22+20);
- assert.equal(data.allTimePostComments,2275+month.highlight.comments!+8+7+29+1+1+2);
+ assert.equal(data.allTimePostViews,1673328+month.highlight.views!+2158+2935+8111+2597+1047+1434+1300+599+4415+436);
+ assert.equal(data.allTimePostLikes,11344+month.highlight.likes!+19+41+116+24+21+22+20+33+63+14);
+ assert.equal(data.allTimePostComments,2275+month.highlight.comments!+8+7+29+1+1+2+3+4);
  assert.equal(month.competitors.find(c=>c.name==='E Tech')!.followers.Instagram,1392);
  for(const c of month.competitors){assert.equal(c.date,'2026-11-25');assert.equal(c.total,Object.values(c.followers).includes(null)?null:Object.values(c.followers).reduce<number>((sum,v)=>sum+(v??0),0));}
  assert.equal(month.competitors.find(c=>c.name==='Somma Films Wintech')!.followers.Facebook,679);
  assert.equal(month.competitors.find(c=>c.name==='Shock Light')!.followers.Facebook,2668);
 });
 
-test('planilha soma as redes dos doze posts sem duplicar o destaque',()=>{
+test('planilha soma as redes dos quinze posts sem duplicar o destaque',()=>{
  const data=importedData(),posts=data.months.find(m=>m.month==='2026-11')!.posts;
- assert.equal(posts.length,12);
- assert.equal(new Set(posts.map(p=>p.id)).size,12);
+ assert.equal(posts.length,15);
+ assert.equal(new Set(posts.map(p=>p.id)).size,15);
  assert.deepEqual(posts.map(p=>[p.totalViews,p.totalLikes,p.totalComments]),[
-  [4849,51,4],[310,11,0],[953,20,0],[2562,38,8],[394783,3485,711],[2158,19,8],[2935,41,7],[1047,21,1],[8111,116,29],[2597,24,1],[1434,22,2],[1300,20,0]
+  [4849,51,4],[310,11,0],[953,20,0],[2562,38,8],[394783,3485,711],[2158,19,8],[2935,41,7],[1047,21,1],[8111,116,29],[2597,24,1],[1434,22,2],[1300,20,0],[599,33,3],[4415,63,4],[436,14,0]
  ]);
  const blackFriday=posts.find(p=>p.title==='Black Friday Small')!;
  assert.equal(blackFriday.date,'2026-11-10');
  assert.equal(blackFriday.views,1649);assert.equal(blackFriday.likes,2);
- assert.equal(data.allTimePostViews,2068111+509+1649+2935+8111+2597+1047+1434+1300);
- assert.equal(data.allTimePostLikes,14829+17+2+41+116+24+21+22+20);
- assert.equal(data.allTimePostComments,2986+0+8+7+29+1+1+2);
+ assert.equal(data.allTimePostViews,2068111+509+1649+2935+8111+2597+1047+1434+1300+599+4415+436);
+ assert.equal(data.allTimePostLikes,14829+17+2+41+116+24+21+22+20+33+63+14);
+ assert.equal(data.allTimePostComments,2986+0+8+7+29+1+1+2+3+4);
 });
 
 test('atualiza dados salvos sem sobrescrever edições nem duplicar o post',()=>{
@@ -155,11 +155,11 @@ test('atualiza concorrentes em dados já publicados e mantém contagens indispon
 
 import update27 from '../lib/update-2026-11-27.json';
 test('migra a versão de 25/11 preservando edições e incluindo os dois novos registros',()=>{
- const saved=importedData(), month=saved.months.at(-1)!;
+ const saved=importedData(), month=saved.months.find(m=>m.month==='2026-11')!;
  month.date='2026-11-25';month.updatedAt='2026-11-25T12:00:00Z';
  month.metrics=structuredClone(update27.baseline);
  month.metrics.Instagram.views=123456;
- const result=refreshNovemberUpdate(saved), updated=result.months.at(-1)!;
+ const result=refreshNovemberUpdate(saved), updated=result.months.find(m=>m.month==='2026-11')!;
  assert.equal(updated.date,'2026-11-27');
  assert.equal(updated.metrics.Facebook.followers,12583);
  assert.equal(updated.metrics.Instagram.views,123456);
@@ -170,4 +170,24 @@ test('migra a versão de 25/11 preservando edições e incluindo os dois novos r
  assert.equal(month.metrics.Facebook.followers,12649);
  for(const row of update27.observations) assert.deepEqual(observations.find(r=>r.date===row.date),row);
  assert.deepEqual(refreshNovemberUpdate(importedData()),importedData());
+});
+
+test('registra dezembro e aplica as medições de novembro a dados existentes uma só vez',()=>{
+ const saved=structuredClone(baseline25) as Data;
+ const november=saved.months.find(month=>month.month==='2026-11')!;
+ november.posts[0].media='/minha-miniatura.png';
+ const result=refreshImportedData(saved);
+ const december=result.months.find(month=>month.month==='2026-12')!;
+ const posts=result.months.find(month=>month.month==='2026-11')!.posts;
+ assert.equal(december.date,'2026-12-01');
+ assert.equal(december.complete,false);
+ assert.deepEqual(networks.map(network=>december.metrics[network].followers),[12541,1503,1398,797]);
+ assert.equal(total(december),16239);
+ assert.equal(posts.length,15);
+ assert.equal(posts[0].media,'/minha-miniatura.png');
+ assert.equal(posts[0].networkMetrics?.Instagram?.reach,593);
+ assert.equal(posts.at(-1)!.measuredAt,'2026-12-01');
+ assert.equal(result.allTimePostViews,2093143);
+ assert.deepEqual(refreshImportedData(result),result);
+ assert.equal(observations.at(-1)!.values['TikTok · Views'],101400);
 });

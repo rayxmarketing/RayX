@@ -1,6 +1,7 @@
 import imported from './imported-data.json';
 import baseline25 from './baseline-before-2026-11-25.json';
 import update27 from './update-2026-11-27.json';
+import decemberUpdate from './update-2026-12-01.json';
 import previousUpdate from './update-2026-11-16.json';
 import previousPosts from './update-posts-2026-11-17.json';
 import novemberUpdate from './update-2026-11-18.json';
@@ -10,9 +11,9 @@ import networkUpdate from './update-2026-11-25.json';
 import previousCompetitors from './competitors-2026-11-23.json';
 import collectedCompetitors from './competitors-2026-11-24.json';
 import competitorUpdate from './competitors-2026-11-24-restored.json';
-import {Data,Metrics,Network,Post,networks} from './data';
+import {Data,Metrics,Month,Network,Post,networks} from './data';
 export function importedData():Data {
- return structuredClone(imported) as Data;
+ return refreshImportedData(structuredClone(imported) as Data);
 }
 
 // Preenche somente o destaque vazio da importação, preservando edições locais.
@@ -65,6 +66,33 @@ function appendMissingPost(month:Data['months'][number], post:Post){
  if(!findPost(month,post)) month.posts.push(structuredClone(post));
 }
 
+export function refreshImportedData(data:Data):Data {
+ const refreshed=refreshNovemberUpdate(data);
+ if(!refreshed.months.some(month=>month.month==='2026-11')) return refreshed;
+
+ const result=structuredClone(refreshed);
+ const november=result.months.find(month=>month.month==='2026-11')!;
+ for(const post of decemberUpdate.posts as Post[]){
+  const existing=findPost(november,post);
+  if(existing){
+   existing.measuredAt??=post.measuredAt;
+   existing.networkMetrics??=structuredClone(post.networkMetrics);
+   continue;
+  }
+  november.posts.push(structuredClone(post));
+  if(result.allTimePostViews!=null) result.allTimePostViews+=post.totalViews??0;
+  if(result.allTimePostLikes!=null) result.allTimePostLikes+=post.totalLikes??0;
+  if(result.allTimePostComments!=null) result.allTimePostComments+=post.totalComments??0;
+ }
+ november.posts.sort((a,b)=>a.date.localeCompare(b.date));
+ if(!result.months.some(month=>month.month===decemberUpdate.month.month)){
+  const december=structuredClone(decemberUpdate.month) as Month;
+  december.competitors=structuredClone(november.competitors);
+  result.months.push(december);
+ }
+ return result;
+}
+
 function refreshNovemberPosts(data:Data):Data {
  const month=data.months.find(item=>item.month==='2026-11');
  if(!month) return data;
@@ -100,7 +128,7 @@ export function refreshNovemberUpdate(data:Data):Data {
 
 function refreshNovember25(data:Data):Data {
  const baseline=baseline25.months.find(m=>m.month==='2026-11')!;
- const incoming=importedData().months.find(m=>m.month==='2026-11')!;
+ const incoming=(imported as Data).months.find(m=>m.month==='2026-11')!;
  const original=data.months.find(m=>m.month==='2026-11');
  if(!original || original.date>incoming.date) return data;
  const result=structuredClone(data);

@@ -1,0 +1,543 @@
+{
+  "month": {
+    "month": "2026-12",
+    "date": "2026-12-01",
+    "complete": false,
+    "updatedAt": "2026-12-01T12:00:00Z",
+    "metrics": {
+      "Instagram": {
+        "reach": 36200,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "views": 259300,
+        "interactions": 8500,
+        "visits": 7100,
+        "followers": 1503
+      },
+      "Facebook": {
+        "reach": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "views": 1742092,
+        "interactions": 37750,
+        "followers": 12541
+      },
+      "TikTok": {
+        "reach": null,
+        "likes": 1766,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "views": 101400,
+        "profileViews": 1300,
+        "interactions": 1488,
+        "followers": 797
+      },
+      "YouTube": {
+        "reach": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "views": 335231,
+        "watchTime48h": 419,
+        "watchTime": 4600,
+        "followers": 1398
+      }
+    },
+    "posts": [],
+    "competitors": [],
+    "highlight": {
+      "src": "",
+      "type": "image",
+      "fit": "cover",
+      "url": ""
+    }
+  },
+  "posts": [
+    {
+      "id": "2026-11-3",
+      "network": "Facebook",
+      "date": "2026-11-03",
+      "format": "Reels  Tech Luz",
+      "title": "Da agua pro vinho",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 2844,
+      "likes": 13,
+      "totalViews": 4849,
+      "totalLikes": 51,
+      "totalComments": 4,
+      "measuredAt": "2026-11-10",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 593,
+          "views": 941,
+          "likes": 23,
+          "comments": 3
+        },
+        "Facebook": {
+          "views": 2844,
+          "likes": 13,
+          "comments": 1
+        },
+        "TikTok": {
+          "views": 596,
+          "likes": 8,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 468,
+          "likes": 7,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-4",
+      "network": "Facebook",
+      "date": "2026-11-04",
+      "format": "\"Endo\" Marketing",
+      "title": "Novembro azul",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 177,
+      "likes": 0,
+      "totalViews": 310,
+      "totalLikes": 11,
+      "totalComments": 0,
+      "measuredAt": "2026-11-11",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 70,
+          "views": 133,
+          "likes": 11,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 177,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-5",
+      "network": "Instagram",
+      "date": "2026-11-05",
+      "format": "Post de noticia",
+      "title": "Carrossel instalador parceiro",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 662,
+      "likes": 20,
+      "totalViews": 953,
+      "totalLikes": 20,
+      "totalComments": 0,
+      "measuredAt": "2026-11-12",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 238,
+          "views": 662,
+          "likes": 20,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 291,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-6",
+      "network": "Facebook",
+      "date": "2026-11-06",
+      "format": "Reels de LED",
+      "title": "Teste de resistencia LED Urban",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 1408,
+      "likes": 9,
+      "totalViews": 2562,
+      "totalLikes": 38,
+      "totalComments": 8,
+      "measuredAt": "2026-11-13",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 634,
+          "views": 851,
+          "likes": 24,
+          "comments": 7
+        },
+        "Facebook": {
+          "views": 1408,
+          "likes": 9,
+          "comments": 1
+        },
+        "TikTok": {
+          "views": 250,
+          "likes": 5,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 53,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-7",
+      "network": "Facebook",
+      "date": "2026-11-09",
+      "format": "Reels Tech Luz",
+      "title": "Qual o LED ideal para o veículo?",
+      "url": "",
+      "media": "/destaque-led.png",
+      "views": 392888,
+      "likes": 3449,
+      "totalViews": 394783,
+      "totalLikes": 3485,
+      "totalComments": 711,
+      "measuredAt": "2026-11-16",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 683,
+          "views": 1023,
+          "likes": 24,
+          "comments": 3
+        },
+        "Facebook": {
+          "views": 392888,
+          "likes": 3449,
+          "comments": 706
+        },
+        "TikTok": {
+          "views": 773,
+          "likes": 12,
+          "comments": 2
+        },
+        "YouTube": {
+          "views": 99,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-8",
+      "network": "Facebook",
+      "date": "2026-11-10",
+      "format": "Post de LED",
+      "title": "Black Friday Small",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 1649,
+      "likes": 2,
+      "totalViews": 2158,
+      "totalLikes": 19,
+      "totalComments": 8,
+      "measuredAt": "2026-11-17",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 269,
+          "views": 509,
+          "likes": 17,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 1649,
+          "likes": 2,
+          "comments": 8
+        }
+      }
+    },
+    {
+      "id": "2026-11-chico-e-vinicius-ep2",
+      "network": "Facebook",
+      "date": "2026-11-11",
+      "measuredAt": "2026-11-18",
+      "format": "Chico e Vinicius",
+      "title": "Chico e Vinicius Ep2",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 2166,
+      "likes": 8,
+      "totalViews": 2935,
+      "totalLikes": 41,
+      "totalComments": 7,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 408,
+          "views": 599,
+          "likes": 29,
+          "comments": 7
+        },
+        "Facebook": {
+          "views": 2166,
+          "likes": 8,
+          "comments": 0
+        },
+        "TikTok": {
+          "views": 132,
+          "likes": 2,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 38,
+          "likes": 2,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-black-friday-projetor-max",
+      "network": "Facebook",
+      "date": "2026-11-12",
+      "measuredAt": "2026-11-19",
+      "format": "Post de LED",
+      "title": "Black Friday Projetor Max",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 679,
+      "likes": 1,
+      "totalViews": 1047,
+      "totalLikes": 21,
+      "totalComments": 1,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 211,
+          "views": 368,
+          "likes": 20,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 679,
+          "likes": 1,
+          "comments": 1
+        }
+      }
+    },
+    {
+      "id": "2026-11-voce-sabe-a-diferenca",
+      "network": "Facebook",
+      "date": "2026-11-13",
+      "measuredAt": "2026-11-20",
+      "format": "Reels Tech Luz",
+      "title": "Você sabe a diferença...",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 5043,
+      "likes": 54,
+      "totalViews": 8111,
+      "totalLikes": 116,
+      "totalComments": 29,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 454,
+          "views": 679,
+          "likes": 23,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 5043,
+          "likes": 54,
+          "comments": 25
+        },
+        "TikTok": {
+          "views": 989,
+          "likes": 21,
+          "comments": 4
+        },
+        "YouTube": {
+          "views": 1400,
+          "likes": 18,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-colors-gta-vi",
+      "network": "Facebook",
+      "date": "2026-11-16",
+      "measuredAt": "2026-11-23",
+      "format": "Post temático",
+      "title": "Colors GTA VI",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 1935,
+      "likes": 5,
+      "totalViews": 2597,
+      "totalLikes": 24,
+      "totalComments": 1,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 395,
+          "views": 662,
+          "likes": 19,
+          "comments": 1
+        },
+        "Facebook": {
+          "views": 1935,
+          "likes": 5,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-elite-pro-gta-vi",
+      "network": "Instagram",
+      "date": "2026-11-17",
+      "measuredAt": "2026-11-24",
+      "format": "Post temático",
+      "title": "Elite Pro GTA VI",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 1093,
+      "likes": 20,
+      "totalViews": 1434,
+      "totalLikes": 22,
+      "totalComments": 2,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 738,
+          "views": 1093,
+          "likes": 20,
+          "comments": 1
+        },
+        "Facebook": {
+          "views": 341,
+          "likes": 2,
+          "comments": 1
+        }
+      }
+    },
+    {
+      "id": "2026-11-max-gta-vi",
+      "network": "Instagram",
+      "date": "2026-11-18",
+      "measuredAt": "2026-11-25",
+      "format": "Post temático",
+      "title": "Max GTA VI",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 1062,
+      "likes": 17,
+      "totalViews": 1300,
+      "totalLikes": 20,
+      "totalComments": 0,
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 697,
+          "views": 1062,
+          "likes": 17,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 238,
+          "likes": 3,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-gta-vi-galera",
+      "network": "Instagram",
+      "date": "2026-11-19",
+      "format": "Post temático",
+      "title": "GTA VI Galera",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 472,
+      "likes": 33,
+      "totalViews": 599,
+      "totalLikes": 33,
+      "totalComments": 3,
+      "measuredAt": "2026-11-26",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 234,
+          "views": 472,
+          "likes": 33,
+          "comments": 3
+        },
+        "Facebook": {
+          "views": 127,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-pancada",
+      "network": "Facebook",
+      "date": "2026-11-23",
+      "format": "Reels Tech Luz",
+      "title": "Pancada",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 3276,
+      "likes": 26,
+      "totalViews": 4415,
+      "totalLikes": 63,
+      "totalComments": 4,
+      "measuredAt": "2026-11-30",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 279,
+          "views": 389,
+          "likes": 17,
+          "comments": 2
+        },
+        "Facebook": {
+          "views": 3276,
+          "likes": 26,
+          "comments": 2
+        },
+        "TikTok": {
+          "views": 720,
+          "likes": 20,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 30,
+          "likes": 0,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-black-mini-projetor",
+      "network": "Instagram",
+      "date": "2026-11-24",
+      "format": "Post de LED",
+      "title": "Black mini projetor",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 247,
+      "likes": 13,
+      "totalViews": 436,
+      "totalLikes": 14,
+      "totalComments": 0,
+      "measuredAt": "2026-12-01",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 123,
+          "views": 247,
+          "likes": 13,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 189,
+          "likes": 1,
+          "comments": 0
+        }
+      }
+    }
+  ]
+}
