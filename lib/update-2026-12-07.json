@@ -1,0 +1,174 @@
+{
+  "referenceDate": "2026-12-07",
+  "metrics": {
+    "Instagram": {
+      "views": 265900,
+      "reach": 36300,
+      "interactions": 8800,
+      "visits": 7400,
+      "followers": 1519
+    },
+    "Facebook": {
+      "views": 1754486,
+      "interactions": 37937,
+      "followers": 12537
+    },
+    "TikTok": {
+      "views": 106400,
+      "profileViews": 1400,
+      "interactions": 1489,
+      "likes": 1807,
+      "followers": 817
+    },
+    "YouTube": {
+      "views": 336249,
+      "watchTime48h": 310,
+      "watchTime": 4600,
+      "followers": 1399
+    }
+  },
+  "posts": [
+    {
+      "id": "2026-11-papo-de-garagem-4",
+      "network": "Facebook",
+      "date": "2026-11-25",
+      "format": "Reels de engajamento/LED",
+      "title": "Papo de garagem 4",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 719,
+      "likes": 6,
+      "totalViews": 1472,
+      "totalLikes": 42,
+      "totalComments": 9,
+      "measuredAt": "2026-12-02",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 323,
+          "views": 432,
+          "likes": 27,
+          "comments": 8
+        },
+        "Facebook": {
+          "views": 719,
+          "likes": 6,
+          "comments": 0
+        },
+        "TikTok": {
+          "views": 294,
+          "likes": 8,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 27,
+          "likes": 1,
+          "comments": 1
+        }
+      }
+    },
+    {
+      "id": "2026-11-black-elite-colors",
+      "network": "Instagram",
+      "date": "2026-11-26",
+      "format": "Post de LED",
+      "title": "Black Elite Colors",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 268,
+      "likes": 13,
+      "totalViews": 399,
+      "totalLikes": 14,
+      "totalComments": 0,
+      "measuredAt": "2026-12-03",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 142,
+          "views": 268,
+          "likes": 13,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 131,
+          "likes": 1,
+          "comments": 0
+        }
+      }
+    },
+    {
+      "id": "2026-11-bruno-slim",
+      "network": "Facebook",
+      "date": "2026-11-27",
+      "format": "Reels de LED",
+      "title": "Bruno Slim",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 505,
+      "likes": 4,
+      "totalViews": 1290,
+      "totalLikes": 27,
+      "totalComments": 1,
+      "measuredAt": "2026-12-04",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 158,
+          "views": 236,
+          "likes": 13,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 505,
+          "likes": 4,
+          "comments": 0
+        },
+        "TikTok": {
+          "views": 455,
+          "likes": 9,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 94,
+          "likes": 1,
+          "comments": 1
+        }
+      }
+    },
+    {
+      "id": "2026-11-lancamento-milha-projetor",
+      "network": "Instagram",
+      "date": "2026-11-30",
+      "format": "Reels de LED",
+      "title": "Lançamento Milha Projetor",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 111240,
+      "likes": 33,
+      "totalViews": 112179,
+      "totalLikes": 43,
+      "totalComments": 12,
+      "measuredAt": "2026-12-07",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 507,
+          "views": 111240,
+          "likes": 33,
+          "comments": 8
+        },
+        "Facebook": {
+          "views": 308,
+          "likes": 0,
+          "comments": 0
+        },
+        "TikTok": {
+          "views": 525,
+          "likes": 8,
+          "comments": 4
+        },
+        "YouTube": {
+          "views": 106,
+          "likes": 2,
+          "comments": 0
+        }
+      }
+    }
+  ]
+}

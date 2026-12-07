@@ -1,7 +1,8 @@
 import imported from './imported-data.json';
 import baseline25 from './baseline-before-2026-11-25.json';
 import update27 from './update-2026-11-27.json';
-import decemberUpdate from './update-2026-12-01.json';
+import decemberBaseline from './update-2026-12-01.json';
+import decemberUpdate from './update-2026-12-07.json';
 import previousUpdate from './update-2026-11-16.json';
 import previousPosts from './update-posts-2026-11-17.json';
 import novemberUpdate from './update-2026-11-18.json';
@@ -42,7 +43,7 @@ const publishedNovember18Metrics: NetworkMetrics = {
  YouTube: {followers:1395, views:333425, watchTime48h:376, watchTime:4600},
 };
 
-function mergeNovemberMetrics(month:Data['months'][number], incoming:NetworkMetrics, ...baselines:NetworkMetrics[]){
+function mergeMetrics(month:Data['months'][number], incoming:NetworkMetrics, ...baselines:NetworkMetrics[]){
  for(const [network,metrics] of Object.entries(incoming)){
   const name=network as Network;
   for(const [key,value] of Object.entries(metrics)){
@@ -72,7 +73,7 @@ export function refreshImportedData(data:Data):Data {
 
  const result=structuredClone(refreshed);
  const november=result.months.find(month=>month.month==='2026-11')!;
- for(const post of decemberUpdate.posts as Post[]){
+ for(const post of [...decemberBaseline.posts,...decemberUpdate.posts] as Post[]){
   const existing=findPost(november,post);
   if(existing){
    existing.measuredAt??=post.measuredAt;
@@ -85,10 +86,17 @@ export function refreshImportedData(data:Data):Data {
   if(result.allTimePostComments!=null) result.allTimePostComments+=post.totalComments??0;
  }
  november.posts.sort((a,b)=>a.date.localeCompare(b.date));
- if(!result.months.some(month=>month.month===decemberUpdate.month.month)){
-  const december=structuredClone(decemberUpdate.month) as Month;
+ let december=result.months.find(month=>month.month===decemberBaseline.month.month);
+ if(!december){
+  december=structuredClone(decemberBaseline.month) as Month;
   december.competitors=structuredClone(november.competitors);
   result.months.push(december);
+ }
+ if(december.date===decemberBaseline.month.date && !december.complete){
+  mergeMetrics(december,decemberUpdate.metrics,decemberBaseline.month.metrics);
+  december.date=decemberUpdate.referenceDate;
+  const updatedAt=decemberUpdate.referenceDate+'T12:00:00Z';
+  if(december.updatedAt<updatedAt) december.updatedAt=updatedAt;
  }
  return result;
 }
@@ -120,7 +128,7 @@ export function refreshNovemberUpdate(data:Data):Data {
  if(!original || original.date>=update27.referenceDate) return refreshed;
  const result=structuredClone(refreshed);
  const month=result.months.find(m=>m.month==='2026-11')!;
- mergeNovemberMetrics(month,update27.metrics,update27.baseline);
+ mergeMetrics(month,update27.metrics,update27.baseline);
  month.date=update27.referenceDate;
  month.updatedAt=update27.referenceDate+'T12:00:00Z';
  return result;
@@ -133,7 +141,7 @@ function refreshNovember25(data:Data):Data {
  if(!original || original.date>incoming.date) return data;
  const result=structuredClone(data);
  const month=result.months.find(m=>m.month==='2026-11')!;
- mergeNovemberMetrics(month,update27.baseline,baseline.metrics);
+ mergeMetrics(month,update27.baseline,baseline.metrics);
  for(const competitor of month.competitors){
   const before=baseline.competitors.find(c=>c.name===competitor.name);
   const after=incoming.competitors.find(c=>c.name===competitor.name);
@@ -165,7 +173,7 @@ function refreshEarlierNovemberUpdate(data:Data):Data {
   november.date=networkUpdate.referenceDate;
   const updatedAt=networkUpdate.referenceDate+'T12:00:00Z';
   if(november.updatedAt<updatedAt) november.updatedAt=updatedAt;
-  mergeNovemberMetrics(november,networkUpdate.metrics,baseline);
+  mergeMetrics(november,networkUpdate.metrics,baseline);
  }
  refreshed=refreshNovemberPosts(refreshed);
  const month=refreshed.months.find(item=>item.month==='2026-11');
@@ -199,7 +207,7 @@ function refreshNovemberMetricsAndPosts(data:Data):Data {
  november.date=latestUpdate.referenceDate;
  const updatedAt=latestUpdate.referenceDate+'T12:00:00Z';
  if(november.updatedAt<updatedAt) november.updatedAt=updatedAt;
- mergeNovemberMetrics(november,latestUpdate.metrics,publishedNovember18Metrics,novemberUpdate.metrics);
+ mergeMetrics(november,latestUpdate.metrics,publishedNovember18Metrics,novemberUpdate.metrics);
  for(const post of latestUpdate.posts) appendMissingPost(november,post as Post);
  for(const [key,field] of Object.entries({allTimePostViews:'totalViews',allTimePostLikes:'totalLikes',allTimePostComments:'totalComments'} as const)){
   const historicalKey=key as keyof typeof postContributions;
@@ -210,7 +218,7 @@ function refreshNovemberMetricsAndPosts(data:Data):Data {
 }
 
 function applyNovember18(data:Data, november:Data['months'][number]){
- mergeNovemberMetrics(november,novemberUpdate.metrics,previousUpdate.metrics);
+ mergeMetrics(november,novemberUpdate.metrics,previousUpdate.metrics);
 
  for(const competitor of november.competitors){
   const original=previousUpdate.competitors.find(item=>item.name===competitor.name);
