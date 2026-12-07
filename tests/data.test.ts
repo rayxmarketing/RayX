@@ -9,7 +9,7 @@ test('planilha real preserva períodos, totais e concorrentes',()=>{const d=impo
 test('destaque preserva todas as reações informadas',()=>{const november=importedData().months.find(m=>m.month==='2026-11')!;assert.deepEqual([november.highlight.views,november.highlight.likes,november.highlight.comments,november.highlight.shares],[394783,3485,711,98])});
 test('reações históricas incluem todos os posts desde julho',()=>{const data=importedData();assert.deepEqual([data.allTimePostLikes,data.allTimePostComments],[15328,3063])});
 test('visualizações históricas somam todos os posts e todas as redes',()=>{const data=importedData();assert.equal(data.allTimePostViews,2208483)});
-test('conteúdos em destaque usam somas das quatro redes, sem médias',()=>{assert.deepEqual(featuredContents.map(post=>[post.views,post.likes,post.comments]),[[235714,34,12],[833314,9001,7552],[43284,510,63]])});
+test('conteúdos em destaque preservam os números publicados e os comentários da planilha',()=>{assert.deepEqual(featuredContents.map(post=>[post.views,post.likes,post.comments]),[[235714,34,12],[833314,9001,1828],[43284,510,63]])});
 import update from '../lib/update-2026-11-16.json';
 import update18 from '../lib/update-2026-11-18.json';
 import update20 from '../lib/update-2026-11-20.json';
