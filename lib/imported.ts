@@ -88,12 +88,22 @@ function refreshDecemberCompetitors(month:Month, previous:Month) {
  for(const snapshot of december10.competitors){
   const current=month.competitors.find(item=>item.name===snapshot.name);
   const baseline=previous.competitors.find(item=>item.name===snapshot.name);
-  if(!current || !baseline || current.date!==baseline.date || current.date>=december10.referenceDate) continue;
-  if(current.total!==baseline.total || !networks.every(network=>current.followers[network]===baseline.followers[network])) continue;
-  current.followers={...snapshot.followers};
-  current.date=december10.referenceDate;
-  current.followerDates=Object.fromEntries(networks.filter(network=>current.followers[network]!=null)
-   .map(network=>[network,december10.referenceDate]));
+  if(!current || !baseline || current.date>december10.referenceDate) continue;
+  if(current.date===baseline.date && current.total===baseline.total &&
+    networks.every(network=>current.followers[network]===baseline.followers[network])){
+   current.followers={...snapshot.followers};
+   current.date=december10.referenceDate;
+   current.total=competitorTotal(snapshot.followers);
+   current.followerDates=Object.fromEntries(networks.filter(network=>current.followers[network]!=null)
+    .map(network=>[network,december10.referenceDate]));
+  }
+  if(current.date!==december10.referenceDate || current.total!==competitorTotal(snapshot.followers) ||
+    !networks.every(network=>current.followers[network]===snapshot.followers[network])) continue;
+  for(const network of networks){
+   if(current.followers[network]!==null || baseline.followers[network]===null) continue;
+   current.followers[network]=baseline.followers[network];
+   current.followerDates={...current.followerDates,[network]:baseline.followerDates?.[network]??baseline.date};
+  }
   current.total=competitorTotal(current.followers);
  }
 }
