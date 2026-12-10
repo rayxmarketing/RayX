@@ -1,0 +1,263 @@
+{
+  "referenceDate": "2026-12-10",
+  "metrics": {
+    "Instagram": {
+      "views": 269900,
+      "reach": 36400,
+      "interactions": 8900,
+      "visits": 7500,
+      "followers": 1533
+    },
+    "Facebook": {
+      "views": 1759019,
+      "interactions": 38031,
+      "followers": 12505
+    },
+    "TikTok": {
+      "views": 108500,
+      "profileViews": 1400,
+      "interactions": 1492,
+      "likes": 1832,
+      "followers": 829
+    },
+    "YouTube": {
+      "views": 337488,
+      "watchTime48h": 687,
+      "watchTime": 4600,
+      "followers": 1401
+    }
+  },
+  "posts": [
+    {
+      "id": "2026-12-banner-projetor-bi-led",
+      "network": "Instagram",
+      "date": "2026-12-01",
+      "format": "Banner de LED",
+      "title": "Banner Projetor Bi-LED",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 863,
+      "likes": 33,
+      "measuredAt": "2026-12-08",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 475,
+          "views": 863,
+          "likes": 33,
+          "comments": 4
+        },
+        "Facebook": {
+          "views": 312,
+          "likes": 0,
+          "comments": 0
+        }
+      },
+      "totalViews": 1175,
+      "totalLikes": 33,
+      "totalComments": 4
+    },
+    {
+      "id": "2026-12-papo-de-garage-04",
+      "network": "Instagram",
+      "date": "2026-12-02",
+      "format": "Reels de engajamento/LED",
+      "title": "Papo de garage 04",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 790,
+      "likes": 28,
+      "measuredAt": "2026-12-09",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 478,
+          "views": 790,
+          "likes": 28,
+          "comments": 3
+        },
+        "Facebook": {
+          "views": 578,
+          "likes": 7,
+          "comments": 2
+        },
+        "TikTok": {
+          "views": 198,
+          "likes": 2,
+          "comments": 0
+        },
+        "YouTube": {
+          "views": 34,
+          "likes": 1,
+          "comments": 1
+        }
+      },
+      "totalViews": 1600,
+      "totalLikes": 38,
+      "totalComments": 6
+    },
+    {
+      "id": "2026-12-banner-playground",
+      "network": "Instagram",
+      "date": "2026-12-03",
+      "format": "Outros",
+      "title": "Banner playground",
+      "url": "",
+      "media": "/automotive.svg",
+      "views": 518,
+      "likes": 13,
+      "measuredAt": "2026-12-10",
+      "networkMetrics": {
+        "Instagram": {
+          "reach": 328,
+          "views": 518,
+          "likes": 13,
+          "comments": 0
+        },
+        "Facebook": {
+          "views": 141,
+          "likes": 0,
+          "comments": 0
+        }
+      },
+      "totalViews": 659,
+      "totalLikes": 13,
+      "totalComments": 0
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Uppertech",
+      "followers": {
+        "Instagram": null,
+        "Facebook": 0,
+        "TikTok": 622,
+        "YouTube": 59
+      }
+    },
+    {
+      "name": "Tiger Auto",
+      "followers": {
+        "Instagram": 11600,
+        "Facebook": 2700,
+        "TikTok": 0,
+        "YouTube": 0
+      }
+    },
+    {
+      "name": "E Tech",
+      "followers": {
+        "Instagram": 1400,
+        "Facebook": 0,
+        "TikTok": 0,
+        "YouTube": 0
+      }
+    },
+    {
+      "name": "Tarponn",
+      "followers": {
+        "Instagram": 11600,
+        "Facebook": 619,
+        "TikTok": 0,
+        "YouTube": 994
+      }
+    },
+    {
+      "name": "FP Import",
+      "followers": {
+        "Instagram": 4942,
+        "Facebook": 0,
+        "TikTok": 0,
+        "YouTube": 902
+      }
+    },
+    {
+      "name": "First Option",
+      "followers": {
+        "Instagram": 1550,
+        "Facebook": 0,
+        "TikTok": 277,
+        "YouTube": 253
+      }
+    },
+    {
+      "name": "Alemar Group",
+      "followers": {
+        "Instagram": 50300,
+        "Facebook": 0,
+        "TikTok": 3129,
+        "YouTube": 99
+      }
+    },
+    {
+      "name": "Force One",
+      "followers": {
+        "Instagram": 11500,
+        "Facebook": 0,
+        "TikTok": 0,
+        "YouTube": 0
+      }
+    },
+    {
+      "name": "Suits",
+      "followers": {
+        "Instagram": 893,
+        "Facebook": 0,
+        "TikTok": 0,
+        "YouTube": 662
+      }
+    },
+    {
+      "name": "Somma Films Wintech",
+      "followers": {
+        "Instagram": 10700,
+        "Facebook": 680,
+        "TikTok": 0,
+        "YouTube": 0
+      }
+    },
+    {
+      "name": "Code Automotive",
+      "followers": {
+        "Instagram": 7603,
+        "Facebook": 679,
+        "TikTok": 2258,
+        "YouTube": 819
+      }
+    },
+    {
+      "name": "Cinoy",
+      "followers": {
+        "Instagram": 15100,
+        "Facebook": null,
+        "TikTok": 0,
+        "YouTube": 1080
+      }
+    },
+    {
+      "name": "JR8",
+      "followers": {
+        "Instagram": 27700,
+        "Facebook": 1400,
+        "TikTok": 174,
+        "YouTube": 1100
+      }
+    },
+    {
+      "name": "Shock Light",
+      "followers": {
+        "Instagram": 20700,
+        "Facebook": 2600,
+        "TikTok": 11,
+        "YouTube": null
+      }
+    },
+    {
+      "name": "ASX",
+      "followers": {
+        "Instagram": 67900,
+        "Facebook": 0,
+        "TikTok": 0,
+        "YouTube": 0
+      }
+    }
+  ]
+}

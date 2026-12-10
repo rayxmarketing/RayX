@@ -3,6 +3,7 @@ import baseline25 from './baseline-before-2026-11-25.json';
 import update27 from './update-2026-11-27.json';
 import decemberBaseline from './update-2026-12-01.json';
 import decemberUpdate from './update-2026-12-07.json';
+import december10 from './update-2026-12-10.json';
 import previousUpdate from './update-2026-11-16.json';
 import previousPosts from './update-posts-2026-11-17.json';
 import novemberUpdate from './update-2026-11-18.json';
@@ -67,25 +68,48 @@ function appendMissingPost(month:Data['months'][number], post:Post){
  if(!findPost(month,post)) month.posts.push(structuredClone(post));
 }
 
+function importMeasuredPosts(data:Data, month:Month, posts:Post[]) {
+ for(const post of posts){
+  const existing=findPost(month,post);
+  if(existing){
+   existing.measuredAt??=post.measuredAt;
+   existing.networkMetrics??=structuredClone(post.networkMetrics);
+   continue;
+  }
+  month.posts.push(structuredClone(post));
+  if(data.allTimePostViews!=null) data.allTimePostViews+=post.totalViews??0;
+  if(data.allTimePostLikes!=null) data.allTimePostLikes+=post.totalLikes??0;
+  if(data.allTimePostComments!=null) data.allTimePostComments+=post.totalComments??0;
+ }
+ month.posts.sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function refreshDecemberCompetitors(month:Month, previous:Month) {
+ for(const snapshot of december10.competitors){
+  const current=month.competitors.find(item=>item.name===snapshot.name);
+  const baseline=previous.competitors.find(item=>item.name===snapshot.name);
+  if(!current || !baseline || current.date!==baseline.date || current.date>=december10.referenceDate) continue;
+  if(current.total!==baseline.total || !networks.every(network=>current.followers[network]===baseline.followers[network])) continue;
+  current.followers={...snapshot.followers};
+  current.date=december10.referenceDate;
+  current.followerDates=Object.fromEntries(networks.filter(network=>current.followers[network]!=null)
+   .map(network=>[network,december10.referenceDate]));
+  current.total=competitorTotal(current.followers);
+ }
+}
+
+function competitorTotal(followers:Month['competitors'][number]['followers']) {
+ const values=Object.values(followers);
+ return values.some(value=>value===null) ? null : values.reduce<number>((sum,value)=>sum+(value??0),0);
+}
+
 export function refreshImportedData(data:Data):Data {
  const refreshed=refreshNovemberUpdate(data);
  if(!refreshed.months.some(month=>month.month==='2026-11')) return refreshed;
 
  const result=structuredClone(refreshed);
  const november=result.months.find(month=>month.month==='2026-11')!;
- for(const post of [...decemberBaseline.posts,...decemberUpdate.posts] as Post[]){
-  const existing=findPost(november,post);
-  if(existing){
-   existing.measuredAt??=post.measuredAt;
-   existing.networkMetrics??=structuredClone(post.networkMetrics);
-   continue;
-  }
-  november.posts.push(structuredClone(post));
-  if(result.allTimePostViews!=null) result.allTimePostViews+=post.totalViews??0;
-  if(result.allTimePostLikes!=null) result.allTimePostLikes+=post.totalLikes??0;
-  if(result.allTimePostComments!=null) result.allTimePostComments+=post.totalComments??0;
- }
- november.posts.sort((a,b)=>a.date.localeCompare(b.date));
+ importMeasuredPosts(result,november,[...decemberBaseline.posts,...decemberUpdate.posts] as Post[]);
  let december=result.months.find(month=>month.month===decemberBaseline.month.month);
  if(!december){
   december=structuredClone(decemberBaseline.month) as Month;
@@ -98,6 +122,14 @@ export function refreshImportedData(data:Data):Data {
   const updatedAt=decemberUpdate.referenceDate+'T12:00:00Z';
   if(december.updatedAt<updatedAt) december.updatedAt=updatedAt;
  }
+ if(december.date===decemberUpdate.referenceDate && !december.complete){
+  mergeMetrics(december,december10.metrics,decemberUpdate.metrics);
+  december.date=december10.referenceDate;
+  const updatedAt=december10.referenceDate+'T12:00:00Z';
+  if(december.updatedAt<updatedAt) december.updatedAt=updatedAt;
+ }
+ refreshDecemberCompetitors(december,november);
+ importMeasuredPosts(result,december,december10.posts as Post[]);
  return result;
 }
 
