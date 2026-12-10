@@ -84,6 +84,11 @@ function importMeasuredPosts(data:Data, month:Month, posts:Post[]) {
  month.posts.sort((a,b)=>a.date.localeCompare(b.date));
 }
 
+const decemberCompetitorCorrections:Record<string,Partial<Record<Network,number>>> = {
+ Uppertech:{Instagram:64700},
+ Cinoy:{Facebook:391},
+};
+
 function refreshDecemberCompetitors(month:Month, previous:Month) {
  for(const snapshot of december10.competitors){
   const current=month.competitors.find(item=>item.name===snapshot.name);
@@ -97,12 +102,23 @@ function refreshDecemberCompetitors(month:Month, previous:Month) {
    current.followerDates=Object.fromEntries(networks.filter(network=>current.followers[network]!=null)
     .map(network=>[network,december10.referenceDate]));
   }
-  if(current.date!==december10.referenceDate || current.total!==competitorTotal(snapshot.followers) ||
-    !networks.every(network=>current.followers[network]===snapshot.followers[network])) continue;
+  if(current.date!==december10.referenceDate) continue;
+  const carriedFollowers:Month["competitors"][number]["followers"]={...snapshot.followers};
+  for(const network of networks) carriedFollowers[network]??=baseline.followers[network];
+  const matchesPublished=[snapshot.followers,carriedFollowers].some(followers=>
+   current.total===competitorTotal(followers) && networks.every(network=>current.followers[network]===followers[network]));
+  if(!matchesPublished) continue;
+
+  const corrections=decemberCompetitorCorrections[snapshot.name];
   for(const network of networks){
-   if(current.followers[network]!==null || baseline.followers[network]===null) continue;
-   current.followers[network]=baseline.followers[network];
-   current.followerDates={...current.followerDates,[network]:baseline.followerDates?.[network]??baseline.date};
+   const corrected=corrections?.[network];
+   if(corrected!==undefined){
+    current.followers[network]=corrected;
+    current.followerDates={...current.followerDates,[network]:december10.referenceDate};
+   }else if(current.followers[network]===null && carriedFollowers[network]!==null){
+    current.followers[network]=carriedFollowers[network];
+    current.followerDates={...current.followerDates,[network]:baseline.followerDates?.[network]??baseline.date};
+   }
   }
   current.total=competitorTotal(current.followers);
  }
