@@ -4,6 +4,10 @@ import {createContext,useContext,useEffect,useState} from 'react';
 export type Locale='pt-BR'|'zh-CN';
 
 const translations:Record<string,string>={
+ 'Navegação principal':'主导航','Painel':'仪表盘','Crescimento':'增长','Crescimento das redes':'社交媒体增长',
+ 'Rede social':'社交平台','Geral':'总览','desde o registro anterior':'较上次记录','Curva de crescimento':'增长曲线',
+ 'Escala visual: altas têm peso 5×. Uma alta de +3 e uma queda de −15 têm a mesma amplitude na curva.':'视觉刻度：增长按 5 倍显示。增长 3 与下降 15 在曲线上具有相同的幅度。',
+ 'Ver valores por data':'按日期查看数据','Variação':'变化','Nenhum registro de seguidores disponível.':'暂无粉丝数据。',
  'Mês de referência':'参考月份','Resultados RayX':'RayX 数据报告','Dados ilustrativos · demonstração':'演示数据','Tela cheia':'全屏','Sair':'退出',
  'Tentar novamente':'重试','Carregando resultados…':'正在加载数据…','Seus resultados começam aqui.':'您的数据报告从这里开始。','Nenhum mês cadastrado. Um administrador pode adicionar o primeiro período.':'尚未添加月份。管理员可以添加第一个统计周期。',
  'Redes sociais':'社交媒体','Seguidores + inscritos':'粉丝与订阅者','Destaque do mês':'本月亮点','Destaque de novembro':'十一月亮点','visualizações':'次观看','curtidas':'点赞','comentários':'评论','compartilhamentos':'分享','Ver publicação':'查看帖子',
