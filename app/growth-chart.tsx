@@ -1,12 +1,13 @@
 'use client';
 
 import {useState} from 'react';
-import {Activity} from 'lucide-react';
+import {Activity,Facebook,Instagram,Music2,Youtube} from 'lucide-react';
 import {networks,total,type Month,type Network} from '../lib/data';
 import {useI18n} from './i18n';
 
 const filters = ['all', ...networks] as const;
 type Filter = 'all' | Network;
+const networkIcons = {Facebook,Instagram,YouTube:Youtube,TikTok:Music2};
 
 function buildReadings(months:Month[],filter:Filter) {
  let previous:number|undefined;
@@ -54,18 +55,22 @@ export default function GrowthChart({months}:{months:Month[]}) {
     <div className="hero-heading"><Activity size={19} aria-hidden="true"/><h1 id="growth-title">{t('Crescimento das redes')}</h1></div>
     <p>{t('Seguidores + inscritos')}</p>
    </div>
-   <label className="growth-filter">
-    {t('Rede social')}
-    <select value={filter} onChange={event => {setFilter(event.target.value as Filter);setActiveDate(undefined)}}>
-     {filters.map(option => <option key={option} value={option}>{option==='all' ? t('Geral') : option}</option>)}
-    </select>
-   </label>
+   <div className="growth-filter" role="group" aria-label={t('Rede social')}>
+    {filters.map(option => {
+     const Icon = option==='all' ? null : networkIcons[option];
+     const label = option==='all' ? t('Geral') : option;
+     return <button key={option} type="button" aria-label={label} title={label} aria-pressed={filter===option}
+      onClick={() => {setFilter(option);setActiveDate(undefined)}}>
+      {Icon ? <Icon size={20} aria-hidden="true"/> : label}
+     </button>;
+    })}
+   </div>
   </div>
   {active ? <>
    <div className="growth-reading" aria-live="polite">
     <span>{formatDate(active.month.date)}</span>
     <strong>{number.format(active.value)}</strong>
-    {active.change!==null && <span className="growth-change" data-direction={Math.sign(active.change)}>
+    {active.change!==null && <span className="growth-change">
      {formatChange(active.change)} {t('desde o registro anterior')}
     </span>}
    </div>
